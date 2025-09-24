@@ -1,10 +1,11 @@
 import axios from 'axios';
 
-// IMPORTANT: Replace this with your deployed Vercel backend URL
+// API URL configuration - automatically uses production URL when deployed
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001/api';
 
 const api = axios.create({
   baseURL: API_URL,
+  timeout: 10000, // 10 second timeout
 });
 
 api.interceptors.request.use(
