@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Test</title>
+</head>
+<body>
+    <h1>Login Test</h1>
+    <button onclick="testLogin()">Test Login</button>
+    <div id="result"></div>
+
+    <script>
+        async function testLogin() {
+            const resultDiv = document.getElementById('result');
+            
+            try {
+                const response = await fetch('http://localhost:5001/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: 'admin@acme.test',
+                        password: 'password'
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.innerHTML = '<h3>Login Successful!</h3><pre>' + JSON.stringify(data, null, 2) + '</pre>';
+                    resultDiv.style.color = 'green';
+                } else {
+                    const errorData = await response.text();
+                    resultDiv.innerHTML = '<h3>Login Failed!</h3><p>Status: ' + response.status + '</p><p>' + errorData + '</p>';
+                    resultDiv.style.color = 'red';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = '<h3>Error!</h3><p>' + error.message + '</p>';
+                resultDiv.style.color = 'red';
+            }
+        }
+    </script>
+</body>
+</html>
